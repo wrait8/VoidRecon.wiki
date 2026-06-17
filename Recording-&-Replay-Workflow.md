@@ -1,4 +1,11 @@
-VoidRecon provides two distinct recording modes – **Packet** and **Raw** – that share the same buffer. Understanding the difference is key to capturing and replaying signals correctly.
+Here is the updated **`Recording-Replay-Workflow.md`** – Page 6, now covering **three** recording modes: **Packet**, **Raw**, and **Signal** (fixed‑code). It also includes the new `savesig` and `loadsig` commands for persistent storage of signal captures.
+
+---
+
+```markdown
+# Recording & Replay Workflow
+
+VoidRecon provides **three distinct recording modes** – **Packet**, **Raw**, and **Signal** – each designed for different types of RF signals. Understanding the differences is key to capturing and replaying correctly.
 
 ---
 
@@ -7,6 +14,7 @@ VoidRecon provides two distinct recording modes – **Packet** and **Raw** – t
 - [Recording Modes](#recording-modes)
 - [Packet Mode](#packet-mode)
 - [Raw Mode](#raw-mode)
+- [Signal Mode (Fixed‑Code)](#signal-mode-fixedcode)
 - [Buffer Management](#buffer-management)
 - [Persistent Storage (Flash)](#persistent-storage-flash)
 - [Typical Workflows](#typical-workflows)
@@ -19,9 +27,10 @@ VoidRecon provides two distinct recording modes – **Packet** and **Raw** – t
 | Mode | Purpose | Commands |
 |------|---------|----------|
 | **Packet** | Captures complete payloads (hex bytes) as received. Works with structured packets (preamble, sync, length, CRC). | `rec`, `add`, `show`, `play` |
-| **Raw** | Samples the on‑off keying state at a fixed interval. Great for simple protocols (fixed‑code remotes, OOK) where the CC1101’s packet engine is not used. | `recraw`, `addraw`, `showraw`, `playraw` |
+| **Raw** | Samples the on‑off keying state at a fixed interval. Great for simple protocols where the CC1101’s packet engine is not used. | `recraw`, `addraw`, `showraw`, `playraw` |
+| **Signal** | Specifically designed for **fixed‑code remotes** (e.g., garage doors). Stores the bit sequence and pulse timing for later replay. | `recsig`, `playsig`, `savesig`, `loadsig` |
 
-> ⚠️ **Important**: Both modes write to the same buffer. Using `rec` after `recraw` (or vice versa) **will overwrite** the previous data.
+> ⚠️ **Important**: Packet and Raw modes share the same buffer – using one after the other will overwrite the previous data. **Signal mode uses its own separate buffer**, so it does not conflict with Packet/Raw.
 
 ---
 
@@ -54,7 +63,7 @@ play 0         # replay all
 ## 📊 Raw Mode
 
 ### When to use
-- You are dealing with **simple OOK signals** like garage remotes, doorbells, or legacy devices.
+- You are dealing with **simple OOK signals** like some remotes, doorbells, or legacy devices.
 - The signal has no fixed packet structure – just a sequence of pulses and gaps.
 - You need high‑precision timing (microsecond resolution).
 
@@ -78,9 +87,37 @@ playraw 100    # replay the signal
 
 ---
 
+## 📶 Signal Mode (Fixed‑Code)
+
+### When to use
+- You are capturing a **fixed‑code remote** (common in older garage doors, gates, etc.).
+- The remote transmits a static bit sequence (e.g., 8, 12, or 24 bits) with a known pulse duration.
+- `recsig` automatically detects the bit timing and stores the bit pattern.
+
+### Commands
+
+| Command | Description |
+|---------|-------------|
+| `recsig` | Start recording a fixed‑code signal. The device will wait for a transmission and decode it. |
+| `playsig` | Replay the stored signal (using the detected timing). |
+| `savesig` | Store the current **signal** buffer to flash for later use. |
+| `loadsig` | Load a previously saved signal from flash. |
+
+### Example
+```bash
+recsig         # ready to capture
+# ... press the remote button ...
+# The device will store the signal
+playsig        # replay it
+```
+
+> 💡 **Tip**: The signal buffer is independent of the packet/raw buffer – you can have a signal stored alongside packet or raw data without conflict.
+
+---
+
 ## 🗃️ Buffer Management
 
-All recorded data (packet or raw) lives in a single buffer. You can inspect, clear, and persist it.
+### Packet & Raw Buffer (shared)
 
 | Command | Description |
 |---------|-------------|
@@ -88,11 +125,16 @@ All recorded data (packet or raw) lives in a single buffer. You can inspect, cle
 | `showbit` | Display the raw buffer as a binary stream (0/1) – useful for debugging timing. |
 | `flush` | Clear the buffer completely (both packet and raw data). |
 
+### Signal Buffer (separate)
+
+| Command | Description |
+|---------|-------------|
+| (No `show` for signal – replay or save to check) | Use `playsig` to test the stored signal. |
+| `savesig` / `loadsig` | Store/load the signal to/from flash. |
+
 ---
 
 ## 💾 Persistent Storage (Flash)
-
-You can save the buffer to the ESP32’s flash memory, making it survive power cycles.
 
 | Command | Description |
 |---------|-------------|
@@ -100,8 +142,10 @@ You can save the buffer to the ESP32’s flash memory, making it survive power c
 | `load` | Load the saved packet buffer from flash. |
 | `saveraw` | Save the current **raw** buffer to flash. |
 | `loadraw` | Load the saved raw buffer from flash. |
+| `savesig` | Save the current **signal** buffer to flash. |
+| `loadsig` | Load the saved signal buffer from flash. |
 
-> **Note**: Packet and raw buffers are stored separately – you can save both if you switch modes, but they occupy separate flash areas.
+> **Note**: Packet, Raw, and Signal buffers are stored separately in flash – you can have all three saved at once.
 
 ---
 
@@ -125,18 +169,24 @@ showraw        # verify data
 playraw 50     # replay at 50 µs intervals
 ```
 
-### Workflow C – Save a Raw Signal for Later
+### Workflow C – Capture and Replay a Fixed‑Code Remote
 ```bash
-recraw 100
-# ... capture ...
-x
-saveraw        # store in flash
-flush          # clear the buffer (optional)
-loadraw        # restore from flash
-playraw 100    # replay
+recsig         # wait for signal
+# ... press the remote button ...
+playsig        # replay the captured code
 ```
 
-### Workflow D – Manually Build a Packet Sequence
+### Workflow D – Save a Signal for Later
+```bash
+recsig
+# ... capture ...
+savesig        # store in flash
+# ... power off / reset ...
+loadsig        # restore from flash
+playsig        # replay
+```
+
+### Workflow E – Manually Build a Packet Sequence
 ```bash
 add AA BB CC DD EE FF
 add 01 02 03
@@ -151,6 +201,7 @@ play 0         # replay all (0 = all)
 ## ⚠️ Important Notes
 
 - **Buffer size is limited** – if you record many frames, some may be lost. Use `flush` when needed.
-- **Don’t mix modes unintentionally** – if you record raw data, then switch to packet mode and record again, the raw data will be overwritten.
-- **Use `x` to stop** – always stop recording or sniffing with `x` to ensure the buffer is properly finalised.
-- **Power‑off** – unsaved data is lost. Use `save` or `saveraw` to persist important captures.
+- **Don’t mix Packet and Raw modes unintentionally** – they share the same buffer, so recording raw after packet will overwrite the packet data.
+- **Signal mode is independent** – it won’t overwrite packet/raw data and vice versa.
+- **Always use `x` to stop** – recording or sniffing properly to ensure the buffer is finalised.
+- **Power‑off** – unsaved data is lost. Use `save`, `saveraw`, or `savesig` to persist important captures.
