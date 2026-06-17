@@ -1,8 +1,3 @@
-Here is the updated **`Recording-Replay-Workflow.md`** – Page 6, now covering **three** recording modes: **Packet**, **Raw**, and **Signal** (fixed‑code). It also includes the new `savesig` and `loadsig` commands for persistent storage of signal captures.
-
----
-
-```markdown
 # Recording & Replay Workflow
 
 VoidRecon provides **three distinct recording modes** – **Packet**, **Raw**, and **Signal** – each designed for different types of RF signals. Understanding the differences is key to capturing and replaying correctly.
