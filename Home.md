@@ -1,5 +1,3 @@
-# VoidRecon
-
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Platform: ESP32](https://img.shields.io/badge/platform-ESP32-blue)](https://www.espressif.com/en/products/socs/esp32)
 [![Radio: CC1101](https://img.shields.io/badge/radio-CC1101-orange.svg)](https://www.ti.com/product/CC1101)
