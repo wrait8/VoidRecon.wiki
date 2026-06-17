@@ -1,8 +1,3 @@
-All commands are typed into the serial console (or Python CLI) at **115200 baud**.  
-Commands are **case‑sensitive**. Parameters in `<angle>` brackets are **required**.
-
----
-
 ## 📋 Table of Contents
 
 - [Basic Configuration](#basic-configuration)
@@ -112,9 +107,3 @@ Commands are **case‑sensitive**. Parameters in `<angle>` brackets are **requir
 - Most settings take effect immediately – no restart needed.
 - The `analyze` command can help you find active frequencies before sniffing.
 - Always use `x` to gracefully stop operations like `jam`, `rx`, or `rec`.
-
----
-
-## ➡️ Next Steps
-
-Now that you know the commands, check out the [[Usage Examples]] page for practical walkthroughs, or dive into [[Recording & Replay Workflow]] to master signal capture.
