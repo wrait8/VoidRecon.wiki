@@ -8,7 +8,7 @@ You can also build from source if you need to customise the code.
 This method requires **esptool.py** – the official Espressif flashing tool.
 
 ### 1. Download the Binary
-- Go to the **[Releases](https://github.com/yourusername/voidrecon/releases)** page.
+- Go to the **[Releases](https://github.com/wrait8/voidrecon/releases)** page.
 - Download the latest `voidrecon.bin`.
 
 ### 2. Install esptool.py
