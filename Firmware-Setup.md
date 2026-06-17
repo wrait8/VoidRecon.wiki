@@ -1,5 +1,3 @@
-# Firmware Setup
-
 The VoidRecon firmware is provided as a **pre‑compiled binary** (`voidrecon.bin`) – the easiest way to get started.  
 You can also build from source if you need to customise the code.
 
