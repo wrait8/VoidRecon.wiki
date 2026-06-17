@@ -1,5 +1,3 @@
-# Hardware
-
 VoidRecon can be built with the official PCB or on a breadboard.
 
 ## PCB Version
