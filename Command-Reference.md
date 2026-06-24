@@ -8,19 +8,18 @@
 - [Utility Commands](#utility-commands)
 
 ---
-
 ## ⚙️ Basic Configuration
 
 | Command | Description |
 |---------|-------------|
-| `setmodulation <mode>` | Set modulation: `0`=2‑FSK, `1`=GFSK, `2`=ASK/OOK, `3`=4‑FSK, `4`=MSK. |
-| `setmhz <frequency>` | Centre frequency in MHz (e.g. `433.92`). Valid ranges: 300‑348, 387‑464, 779‑928. |
-| `setdeviation <deviation>` | Frequency deviation in kHz (1.58 – 380.85). |
-| `setchannel <channel>` | Channel number (0–255). Default `0`. |
-| `setchsp <spacing>` | Channel spacing in kHz (25.39 – 405.45). Multiplied by channel and added to base frequency. |
-| `setrxbw <bw>` | Receive bandwidth in kHz (58.03 – 812.50). |
-| `setdrate <datarate>` | Data rate in kBaud (0.02 – 1621.83). |
-| `setpa <power>` | TX power in dBm. Allowed: `-30`, `-20`, `-15`, `-10`, `-6`, `0`, `5`, `7`, `10`, `11`, `12`. Default = max. |
+| `mod <0-4>` | Set modulation: `0`=2‑FSK, `1`=GFSK, `2`=ASK/OOK, `3`=4‑FSK, `4`=MSK. |
+| `freq <MHz>` | Centre frequency in MHz (e.g. `433.92`). Valid ranges: 300‑348, 387‑464, 779‑928. |
+| `dev <kHz>` | Frequency deviation in kHz (1.58 – 380.85). |
+| `chan <0-255>` | Channel number. Default `0`. |
+| `chsp <kHz>` | Channel spacing in kHz (25.39 – 405.45). Multiplied by `chan` and added to base. |
+| `bw <kHz>` | Receive bandwidth in kHz (58.03 – 812.50). |
+| `rate <kbaud>` | Data rate in kBaud (0.02 – 1621.83). |
+| `power <dBm>` | TX power in dBm. Allowed: `-30`, `-20`, `-15`, `-10`, `-6`, `0`, `5`, `7`, `10`, `11`, `12`. Default = max. |
 
 ---
 
@@ -28,22 +27,22 @@
 
 | Command | Description |
 |---------|-------------|
-| `setsyncmode <mode>` | Sync‑word qualifier:<br>• `0` = No preamble/sync<br>• `1` = 16 sync bits<br>• `2` = 16/16 sync bits<br>• `3` = 30/32 sync bits<br>• `4` = No sync, carrier‑sense<br>• `5` = 15/16 + carrier‑sense<br>• `6` = 16/16 + carrier‑sense<br>• `7` = 30/32 + carrier‑sense |
-| `setsyncword <LOW, HIGH>` | Two‑byte sync word in decimal (e.g. `211,145`). Must match on TX and RX. |
-| `setadrchk <mode>` | Address check: `0`=off, `1`=check (no broadcast), `2`=check + `0x00` broadcast, `3`=check + `0x00` & `0xFF` broadcast. |
-| `setaddr <address>` | Node address (0–255) for packet filtering. |
-| `setwhitedata <mode>` | Data whitening: `0`=off, `1`=on. |
-| `setpktformat <mode>` | Packet format: `0`=Normal FIFO, `1`=Sync serial, `2`=Random TX, `3`=Async serial. |
-| `setlengthconfig <mode>` | Length mode: `0`=Fixed, `1`=Variable, `2`=Infinite, `3`=Reserved. |
-| `setpacketlength <length>` | Packet length in bytes (fixed mode) or max length (variable). |
-| `setcrc <mode>` | CRC: `0`=off, `1`=on. |
-| `setcrcaf <mode>` | Auto‑flush RX FIFO on CRC error: `0`=off, `1`=on. |
-| `setdcfilteroff <mode>` | DC blocking filter: `0`=enable (better sensitivity), `1`=disable (optimised for >250 kBaud). |
-| `setmanchester <mode>` | Manchester encoding: `0`=off, `1`=on. |
-| `setfec <mode>` | Forward Error Correction (fixed packet only): `0`=off, `1`=on. |
-| `setpre <mode>` | Preamble bytes (0–7): `0`:2, `1`:3, `2`:4, `3`:6, `4`:8, `5`:12, `6`:16, `7`:24. |
-| `setpqt <mode>` | Preamble quality estimator threshold (0–255). |
-| `setappendstatus <mode>` | Append RSSI/LQI status bytes to payload: `0`=off, `1`=on. |
+| `syncmode <0-7>` | Sync‑word qualifier:<br>• `0` = No preamble/sync<br>• `1` = 16 sync bits<br>• `2` = 16/16 sync bits<br>• `3` = 30/32 sync bits<br>• `4` = No sync, carrier‑sense<br>• `5` = 15/16 + carrier‑sense<br>• `6` = 16/16 + carrier‑sense<br>• `7` = 30/32 + carrier‑sense |
+| `sync <LOW, HIGH>` | Two‑byte sync word in decimal (e.g. `211,145`). Must match on TX and RX. |
+| `adrchk <0-3>` | Address check: `0`=off, `1`=check (no broadcast), `2`=check + `0x00` broadcast, `3`=check + `0x00` & `0xFF` broadcast. |
+| `addr <0-255>` | Node address for packet filtering. |
+| `whitening <0/1>` | Data whitening: `0`=off, `1`=on. |
+| `pktfmt <0-3>` | Packet format: `0`=Normal FIFO, `1`=Sync serial, `2`=Random TX, `3`=Async serial. |
+| `lenconf <0-3>` | Length mode: `0`=Fixed, `1`=Variable, `2`=Infinite, `3`=Reserved. |
+| `pktlen <bytes>` | Packet length in bytes (fixed mode) or max length (variable). |
+| `crc <0/1>` | CRC: `0`=off, `1`=on. |
+| `crcaf <0/1>` | Auto‑flush RX FIFO on CRC error: `0`=off, `1`=on. |
+| `dcfilter <0/1>` | DC blocking filter: `0`=enable (better sensitivity), `1`=disable (optimised for >250 kBaud). |
+| `manchester <0/1>` | Manchester encoding: `0`=off, `1`=on. |
+| `fec <0/1>` | Forward Error Correction (fixed packet only): `0`=off, `1`=on. |
+| `pre <0-7>` | Preamble bytes: `0`:2, `1`:3, `2`:4, `3`:6, `4`:8, `5`:12, `6`:16, `7`:24. |
+| `pqt <0-255>` | Preamble quality estimator threshold. |
+| `append <0/1>` | Append RSSI/LQI status bytes to payload: `0`=off, `1`=on. |
 
 ---
 
@@ -51,9 +50,9 @@
 
 | Command | Description |
 |---------|-------------|
-| `getrssi` | Show RSSI and LQI of the last received frame. |
+| `rssi` | Show RSSI and LQI of the last received frame. |
 | `analyze` | Scan the current band (hopping) and report the strongest signal. |
-| `jam` | Toggle continuous jamming on the selected frequency. Stop with `x`. |
+| `jam` | Toggle continuous jamming on the selected frequency. Stop with `stop`. |
 
 ---
 
@@ -97,7 +96,7 @@
 | `chat` | Enable broadcast chat mode between devices. No exit – disconnect to quit. |
 | `echo <mode>` | Toggle serial echo: `0`=off, `1`=on. |
 | `x` | Stop all ongoing activities (jamming, receiving, recording). |
-| `init` | Reset the CC1101 to its default configuration (as defined in the firmware). |
+| `reset` | Reset the CC1101 to its default configuration (as defined in the firmware). |
 
 ---
 
