@@ -90,15 +90,3 @@ jam
 - Only use this feature in a **shielded environment** (like a Faraday cage) or on a frequency where you have explicit permission to transmit.
 - **Educational use only** – the feature is included to demonstrate how RF interference works and to test immunity of your own devices in a controlled setting.
 
----
-
-## 🛡️ Safety & Best Practices
-
-| Guideline | Reason |
-|-----------|--------|
-| **Ownership** | Only test on devices you own or have explicit permission to test. |
-| **Low power** | Start with the lowest `setpa` power to reduce unintended interference. |
-| **Short duration** | Keep jamming and brute‑force tests brief to avoid prolonged exposure. |
-| **Antenna** | Always use a proper antenna – transmitting without one can damage the CC1101. |
-| **Environment** | Conduct tests away from sensitive equipment (Wi‑Fi, medical, radio astronomy). |
-| **Logging** | Document your tests – the `echo` and logging features can help. |
