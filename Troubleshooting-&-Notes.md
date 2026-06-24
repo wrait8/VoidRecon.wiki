@@ -19,7 +19,6 @@
 | **Recording buffer is empty** | `rec` wasn't enabled before the packet arrived. | Enable `rec` before triggering the transmission. |
 | **`load` / `save` fail** | No saved data in flash; flash may be full. | Use `save` or `saveraw` immediately after recording. Flash has limited write cycles. |
 | **`brute` hangs or never succeeds** | Incorrect symbol time or bit length. | Measure the actual timing with an oscilloscope or `rxraw`. |
-| **`analyze` takes too long** | Wide frequency range. | Narrow the band by setting `setmhz` to a specific range first. |
 | **Serial terminal shows gibberish** | Wrong baud rate or incorrect line endings. | Set baud rate to **115200**, 8N1. Ensure your terminal sends LF (`\n`) or CR+LF (`\r\n`). |
 | **Device doesn't respond to commands** | Firmware crash or hardware reset. | Press the reset button on the ESP32. Re‑flash if necessary. |
 | **`playsig` doesn't replay the correct signal** | Signal was recorded with wrong timing or modulation. | Re‑record the signal with `recsig` – ensure the remote is close and the battery is fresh. |
