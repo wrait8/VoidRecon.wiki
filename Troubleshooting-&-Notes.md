@@ -85,7 +85,7 @@
 
 ## 🔄 Firmware & Updates
 
-- **Check for updates** – Visit the [Releases](https://github.com/yourusername/voidrecon/releases) page for new binaries.
+- **Check for updates** – Visit the [Releases](https://github.com/wrait8/voidrecon/releases) page for new binaries.
 - **Backup your settings** – Use `save`, `saveraw`, and `savesig` to preserve captured data before flashing.
 - **Erase flash before updating** – Use `esptool.py erase_flash` to avoid old data interfering.
 
