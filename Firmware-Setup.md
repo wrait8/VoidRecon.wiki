@@ -51,7 +51,7 @@ If you prefer to compile the firmware yourself (e.g., to modify the code), the s
 
 ### Steps
 ```bash
-git clone https://github.com/yourusername/voidrecon.git
+git clone https://github.com/wrait8/voidrecon.git
 cd voidrecon
 ```
 - Open the project in PlatformIO (or the `.ino` file in Arduino IDE).
@@ -61,9 +61,7 @@ cd voidrecon
 ---
 
 ## 💻 Interacting with VoidRecon
-
-After flashing, you can control the device via a **Python CLI tool** (provided in the repository) or using any **serial terminal** program.
-
+<img width="1169" height="619" alt="Screenshot 2026-06-25 135420" src="https://github.com/user-attachments/assets/bb3a0512-83f5-4e27-b186-0c891875256c" />
 ### A) Using the Python CLI Tool (Recommended)
 
 The repository includes `voidrecon-cli.py` – a dedicated script that simplifies communication, handles baud rate, line endings, and offers extra features like logging and scripting.
