@@ -1,59 +1,26 @@
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Platform: ESP32](https://img.shields.io/badge/platform-ESP32-blue)](https://www.espressif.com/en/products/socs/esp32)
-[![Radio: CC1101](https://img.shields.io/badge/radio-CC1101-orange.svg)](https://www.ti.com/product/CC1101)
+**A suite of RF offensive and defensive tools for Sub-1GHz signals, built around a CC1101 transceiver.**
 
-> **Sub‑1 GHz Swiss Army knife** – Sniff, record, replay, and brute‑force signals with an ESP32 and a CC1101 transceiver.
+Sniff, record, replay, jam, and brute-force Sub-GHz signals (315/433/868/915 MHz) with a full CLI over serial.
 
----
+> ⚠️ **Project status: BETA — hardware/firmware target is changing.**
+> See [[Hardware & Platform Status](https://claude.ai/chat/Hardware-and-Platform-Status)](Hardware-and-Platform-Status) before you flash anything. The firmware in `main` right now targets **ESP32**, while the published PCB (`PCB/beta`) is designed around the **ATmega32u4** (Arduino Pro Micro). A Pro Micro firmware port is in progress. Don't flash the current `.ino` onto a Pro Micro board expecting it to compile — it won't, yet.
 
-## 📡 Overview
+## Wiki Pages
 
-**VoidRecon** is a compact, feature‑packed RF tool built around the Texas Instruments **CC1101** low‑power sub‑1 GHz transceiver and an **ESP32** microcontroller. It provides a powerful command‑line interface (CLI) to configure the radio, capture and replay packets, analyse spectrum activity, and even brute‑force fixed‑code remote controls.
+- [[Hardware & Platform Status](https://claude.ai/chat/Hardware-and-Platform-Status)](Hardware-and-Platform-Status) — ESP32 vs ATmega32u4, what's compatible today
+- [[Getting Started](https://claude.ai/chat/Getting-Started)](Getting-Started) — what you need, quick start
+- [[Flashing & Firmware Updates](https://claude.ai/chat/Flashing-and-Firmware-Updates)](Flashing-and-Firmware-Updates) — Web Flasher, Arduino IDE, and `Serial.py`
+- [[CLI Command Reference](https://claude.ai/chat/CLI-Command-Reference)](CLI-Command-Reference) — every serial command
+- [[Hardware Wiring](https://claude.ai/chat/Hardware-Wiring)](Hardware-Wiring) — breadboard + PCB pinout
+- [[FAQ](https://claude.ai/chat/FAQ)](FAQ)
 
-Whether you’re reverse‑engineering wireless protocols, testing IoT devices, or experimenting with RF, VoidRecon offers a flexible and affordable platform for all your sub‑1 GHz needs.
+## Quick Links
 
----
+- [[Latest Release](https://github.com/wrait8/SubRabbit/releases/latest)](https://github.com/wrait8/SubRabbit/releases/latest)
+- [[Source](https://github.com/wrait8/SubRabbit)](https://github.com/wrait8/SubRabbit)
+- [[Web Flasher](https://wrait8.github.io/WFlasher/)](https://wrait8.github.io/WFlasher/)
+- [[Discussions](https://github.com/wrait8/SubRabbit/discussions)](https://github.com/wrait8/SubRabbit/discussions)
 
-## ✨ Key Features
+## License
 
-- **Wide frequency coverage** – 300‑348 MHz, 387‑464 MHz, and 779‑928 MHz  
-- **Multiple modulations** – 2‑FSK, GFSK, ASK/OOK, 4‑FSK, MSK  
-- **Adjustable data rate** – from 0.02 to 1621.83 kBaud  
-- **Programmable output power** – from ‑30 dBm up to +12 dBm  
-- **Packet engine** – fixed, variable, and infinite packet lengths with CRC, whitening, Manchester, FEC  
-- **Real‑time sniffer** – view incoming packets on the serial terminal  
-- **Signal analysis** – RSSI/LQI readout and frequency scanning (`analyze`)  
-- **Recording & playback** – capture and replay raw or decoded frames  
-- **Non‑volatile storage** – save/load buffers to/from flash  
-- **Jamming** – continuous‑wave or modulated jamming on selected bands  
-- **Brute‑force** – automate fixed‑code garage/gate code discovery  
-- **Chat mode** – direct device‑to‑device communication  
-
----
-
-## 🚀 Quick Start
-
-1. **Hardware**: Wire the CC1101 to your ESP32 (see [[Hardware]]).
-2. **Firmware**: Flash the pre‑compiled `voidrecon.bin` (see [[Firmware Setup]]) or build from source.
-3. **Connect** via serial – use the Python CLI tool (`voidrecon-cli.py`) or a terminal at **115200 baud**.
-4. Start sniffing: `setmhz 433.92` → `rx`.
-
----
-
-## 📚 Documentation
-
-| Page | Description |
-|------|-------------|
-| [[Hardware]] | PCB assembly and DIY breadboard wiring |
-| [[Firmware Setup]] | Flashing the binary, Python CLI, and serial connection |
-| [[Command Reference]] | All CLI commands (configuration, packet, sniffing, replay) |
-| [[Usage Examples]] | Step‑by‑step practical tutorials |
-| [[Recording & Replay Workflow]] | Packet vs. raw modes, buffer management, save/load |
-| [[Brute‑Force & Jamming]] | Detailed explanation of brute‑force and jamming (with legal warnings) |
-| [[Troubleshooting & Notes]] | Common issues, solutions, and important legal notes |
-
----
-
-## 📜 License
-
-This project is licensed under the MIT License – see the [LICENSE](LICENSE) file for details.
+MIT — see [[LICENSE](https://github.com/wrait8/SubRabbit/blob/main/LICENSE)](https://github.com/wrait8/SubRabbit/blob/main/LICENSE).
